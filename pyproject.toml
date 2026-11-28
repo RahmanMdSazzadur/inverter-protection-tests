@@ -1,0 +1,14 @@
+[project]
+name = "inverter-protection-tests"
+version = "0.1.0"
+description = "Requirements-based tests (pytest + Robot Framework) for a simulated inverter protection function"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "robotframework>=7"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+addopts = "-v"
