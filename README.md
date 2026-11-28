@@ -13,6 +13,14 @@ The project practises what a software test engineer does day to day: start from 
 
 > **Scope:** `inverter.py` is a simplified Python model written for this exercise. It is not real inverter firmware, and nothing here has run on hardware.
 
+## Screenshots
+
+Test runs on my laptop (Windows, Python 3.12):
+
+| pytest | Mutation check | Robot Framework report |
+| --- | --- | --- |
+| ![pytest: 41 passed](docs/screenshots/pytest_41_passed.jpg) | ![mutation check: 15/15 caught](docs/screenshots/mutation_15_of_15.jpg) | ![Robot report: 10/10 passed](docs/screenshots/robot_report_10_of_10.jpg) |
+
 ## What is tested
 
 The protection function runs a 1 ms control cycle and covers ten requirements ([requirements.md](requirements.md)):
