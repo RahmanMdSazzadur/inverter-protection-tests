@@ -1,5 +1,12 @@
 # Inverter protection tests
 
+[![tests](https://github.com/RahmanMdSazzadur/inverter-protection-tests/actions/workflows/tests.yml/badge.svg)](https://github.com/RahmanMdSazzadur/inverter-protection-tests/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![pytest](https://img.shields.io/badge/pytest-36%20tests-brightgreen)
+![Robot Framework](https://img.shields.io/badge/Robot%20Framework-9%20scenarios-brightgreen)
+![Requirements](https://img.shields.io/badge/requirements-9%2F9%20covered-brightgreen)
+![Mutation check](https://img.shields.io/badge/mutation%20check-13%2F13%20caught-brightgreen)
+
 Requirements-based testing of a **simulated** inverter protection function, using **pytest** and **Robot Framework**.
 
 The project practises what a software test engineer does day to day: start from written requirements, design test cases for them (normal, boundary, timing and fault cases), automate them, trace every test back to a requirement, and produce test evidence.
