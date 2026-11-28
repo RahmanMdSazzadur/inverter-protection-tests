@@ -15,6 +15,7 @@ The controller runs one control cycle every **1 ms**.
 | REQ-07 | A reset command shall clear a fault **only** when all conditions are back within limits. After a reset the inverter shall go to STANDBY and **shall not restart** without a separate start command. | Test |
 | REQ-08 | A start command shall be **refused** while a fault is active or while the DC-link voltage or temperature is outside the start limits. | Test |
 | REQ-09 | Every fault shall be **logged** with its fault code and the time (ms) at which it occurred. | Test |
+| REQ-10 | While RUNNING, the inverter shall enter the FAULT state with fault code `OC` within **5 ms** when the phase current stays **above 500 A**. Spikes shorter than 2 ms shall not trip. | Test |
 
 ## Limits used
 
@@ -28,4 +29,6 @@ The controller runs one control cycle every **1 ms**.
 | Derating start | 85 °C |
 | Overtemperature trip | ≥ 100 °C |
 | Maximum start temperature | 80 °C |
+| Over-current threshold (while running) | > 500 A |
+| Over-current filter time | 2 ms |
 | Reset allowed when | 400 V ≤ DC-link ≤ 1000 V and temperature < 85 °C |

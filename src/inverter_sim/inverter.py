@@ -18,6 +18,7 @@ class FaultCode(Enum):
     OV = "OV"  # overvoltage
     UV = "UV"  # undervoltage
     OT = "OT"  # overtemperature
+    OC = "OC"  # over-current
 
 
 @dataclass(frozen=True)
@@ -36,6 +37,8 @@ START_MAX_V = 950.0
 DERATE_START_C = 85.0
 OT_TRIP_C = 100.0
 START_MAX_C = 80.0
+OC_LIMIT_A = 500.0
+OC_FILTER_MS = 2
 
 
 @dataclass
@@ -50,6 +53,7 @@ class Inverter:
     temperature_c: float = 25.0
     _ov_count: int = 0
     _uv_count: int = 0
+    _oc_count: int = 0
 
     # ---- commands -------------------------------------------------------
 
@@ -78,11 +82,12 @@ class Inverter:
         self.active_fault = None
         self._ov_count = 0
         self._uv_count = 0
+        self._oc_count = 0
         return True
 
     # ---- control cycle --------------------------------------------------
 
-    def step(self, dc_voltage: float, temperature_c: float) -> None:
+    def step(self, dc_voltage: float, temperature_c: float, current_a: float = 0.0) -> None:
         """Run one 1 ms control cycle with new measurements."""
         self.time_ms += 1
         self.dc_voltage = dc_voltage
@@ -110,6 +115,15 @@ class Inverter:
                 return
         else:
             self._uv_count = 0
+
+        # Over-current with 2 ms filter, only while running (REQ-10)
+        if self.state is State.RUNNING:
+            self._oc_count = self._oc_count + 1 if current_a > OC_LIMIT_A else 0
+            if self._oc_count >= OC_FILTER_MS:
+                self._trip(FaultCode.OC)
+                return
+        else:
+            self._oc_count = 0
 
     # ---- outputs --------------------------------------------------------
 

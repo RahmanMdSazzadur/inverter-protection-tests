@@ -1,6 +1,6 @@
 # Traceability report
 
-Generated 2026-11-28 19:58 by `pytest`.
+Generated 2026-11-28 21:20 by `pytest`.
 
 | Requirement | Tests | Result |
 | --- | --- | --- |
@@ -13,5 +13,6 @@ Generated 2026-11-28 19:58 by `pytest`.
 | REQ-07 | test_req07_reset_refused_while_condition_persists<br>test_req07_reset_goes_to_standby_not_running<br>test_req07_no_restart_without_start_command<br>test_req07_reset_refused_while_still_hot | PASS (4 tests) |
 | REQ-08 | test_req08_start_refused_during_fault<br>test_req08_start_window_boundaries[449.9-25.0-False]<br>test_req08_start_window_boundaries[450.0-25.0-True]<br>test_req08_start_window_boundaries[950.0-25.0-True]<br>test_req08_start_window_boundaries[950.1-25.0-False]<br>test_req08_start_window_boundaries[700.0-80.0-True]<br>test_req08_start_window_boundaries[700.0-80.1-False] | PASS (7 tests) |
 | REQ-09 | test_req09_each_fault_is_logged_with_code_and_time | PASS (1 tests) |
+| REQ-10 | test_req10_overcurrent_trips_within_5ms<br>test_req10_overcurrent_threshold_boundary[500.0A]<br>test_req10_overcurrent_threshold_boundary[500.1A]<br>test_req10_one_ms_spike_is_ignored<br>test_req10_overcurrent_ignored_in_standby | PASS (5 tests) |
 
-Requirements: 9, not covered: 0
+Requirements: 10, not covered: 0

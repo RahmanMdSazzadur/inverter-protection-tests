@@ -2,10 +2,10 @@
 
 [![tests](https://github.com/RahmanMdSazzadur/inverter-protection-tests/actions/workflows/tests.yml/badge.svg)](https://github.com/RahmanMdSazzadur/inverter-protection-tests/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![pytest](https://img.shields.io/badge/pytest-36%20tests-brightgreen)
-![Robot Framework](https://img.shields.io/badge/Robot%20Framework-9%20scenarios-brightgreen)
-![Requirements](https://img.shields.io/badge/requirements-9%2F9%20covered-brightgreen)
-![Mutation check](https://img.shields.io/badge/mutation%20check-13%2F13%20caught-brightgreen)
+![pytest](https://img.shields.io/badge/pytest-41%20tests-brightgreen)
+![Robot Framework](https://img.shields.io/badge/Robot%20Framework-10%20scenarios-brightgreen)
+![Requirements](https://img.shields.io/badge/requirements-10%2F10%20covered-brightgreen)
+![Mutation check](https://img.shields.io/badge/mutation%20check-15%2F15%20caught-brightgreen)
 
 Requirements-based testing of a **simulated** inverter protection function, using **pytest** and **Robot Framework**.
 
@@ -15,7 +15,7 @@ The project practises what a software test engineer does day to day: start from 
 
 ## What is tested
 
-The protection function runs a 1 ms control cycle and covers nine requirements ([requirements.md](requirements.md)):
+The protection function runs a 1 ms control cycle and covers ten requirements ([requirements.md](requirements.md)):
 
 | ID | Behaviour |
 | --- | --- |
@@ -28,16 +28,17 @@ The protection function runs a 1 ms control cycle and covers nine requirements (
 | REQ-07 | Reset only when safe, and never restarts by itself |
 | REQ-08 | Start refused during a fault or outside the start window |
 | REQ-09 | Every fault is logged with code and time |
+| REQ-10 | Over-current (> 500 A) trips within 5 ms while running |
 
 ## Project layout
 
 ```
-requirements.md              the specification (REQ-01 … REQ-09)
+requirements.md              the specification (REQ-01 … REQ-10)
 src/inverter_sim/inverter.py simulated protection logic (system under test)
-tests/test_inverter.py       36 pytest cases, each tagged @pytest.mark.req("REQ-xx")
+tests/test_inverter.py       41 pytest cases, each tagged @pytest.mark.req("REQ-xx")
 tests/conftest.py            fixtures + automatic traceability report
-robot/                       9 Robot Framework scenarios + keyword library
-tools/mutation_check.py      plants 13 bugs to check the tests catch them
+robot/                       10 Robot Framework scenarios + keyword library
+tools/mutation_check.py      plants 15 bugs to check the tests catch them
 reports/traceability.md      generated: requirement -> tests -> result
 .github/workflows/tests.yml  CI: runs everything on every push
 ```
@@ -47,8 +48,8 @@ reports/traceability.md      generated: requirement -> tests -> result
 ```bash
 pip install pytest robotframework
 
-python -m pytest                                                     # 36 tests + traceability report
-python -m robot --pythonpath src --outputdir reports/robot robot/    # 9 scenarios, HTML log + report
+python -m pytest                                                     # 41 tests + traceability report
+python -m robot --pythonpath src --outputdir reports/robot robot/    # 10 scenarios, HTML log + report
 python tools/mutation_check.py                                       # do the tests catch planted bugs?
 ```
 
@@ -66,13 +67,13 @@ python tools/mutation_check.py                                       # do the te
 
 `pytest` writes [`reports/traceability.md`](reports/traceability.md) on every run. It lists each requirement, the tests that cover it and the result, and flags any requirement with no test.
 
-Current result: **9 / 9 requirements covered, 36 / 36 tests passing.**
+Current result: **10 / 10 requirements covered, 41 / 41 tests passing.**
 
 ## Checking the tests themselves
 
-A test that has never failed proves little. `tools/mutation_check.py` plants 13 realistic bugs one at a time (wrong comparison operator, filter too short or long, fault not latched, reset restarting the inverter, and so on) and checks that the suite fails for each one.
+A test that has never failed proves little. `tools/mutation_check.py` plants 15 realistic bugs one at a time (wrong comparison operator, filter too short or long, fault not latched, reset restarting the inverter, and so on) and checks that the suite fails for each one.
 
-The first run caught 12 of 13. The bug it missed was *"start allowed during a fault"*: the REQ-08 test tried to start while the voltage was still 1100 V, so the voltage-window check refused the start and masked the missing fault check. The test was changed to start only after conditions are back to normal but the fault is still latched. It now catches **13 / 13**.
+The first run caught 12 of 13. The bug it missed was *"start allowed during a fault"*: the REQ-08 test tried to start while the voltage was still 1100 V, so the voltage-window check refused the start and masked the missing fault check. The test was changed to start only after conditions are back to normal but the fault is still latched. It caught 13 / 13 after the fix, and with REQ-10 (over-current) added it now catches **15 / 15**.
 
 ## Ideas for next steps
 

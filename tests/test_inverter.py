@@ -214,3 +214,39 @@ def test_req09_each_fault_is_logged_with_code_and_time(running):
     times = [r.time_ms for r in running.fault_log]
     assert codes == [FaultCode.OV, FaultCode.OT]
     assert times == [3, 8]
+
+
+# ---------------------------------------------------------------- REQ-10
+@pytest.mark.req("REQ-10")
+def test_req10_overcurrent_trips_within_5ms(running):
+    for ms in range(1, 6):
+        running.step(700.0, 25.0, 600.0)
+        if running.state is State.FAULT:
+            break
+    assert running.active_fault is FaultCode.OC
+    assert ms <= 5
+
+
+@pytest.mark.req("REQ-10")
+@pytest.mark.parametrize(
+    "current, should_trip", [(500.0, False), (500.1, True)], ids=["500.0A", "500.1A"]
+)
+def test_req10_overcurrent_threshold_boundary(running, current, should_trip):
+    for _ in range(10):
+        running.step(700.0, 25.0, current)
+    assert (running.state is State.FAULT) is should_trip
+
+
+@pytest.mark.req("REQ-10")
+def test_req10_one_ms_spike_is_ignored(running):
+    running.step(700.0, 25.0, 900.0)
+    for _ in range(5):
+        running.step(700.0, 25.0, 100.0)
+    assert running.state is State.RUNNING
+
+
+@pytest.mark.req("REQ-10")
+def test_req10_overcurrent_ignored_in_standby(inv):
+    for _ in range(10):
+        inv.step(700.0, 25.0, 900.0)
+    assert inv.state is State.STANDBY

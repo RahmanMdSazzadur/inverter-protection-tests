@@ -69,3 +69,10 @@ Fault Is Logged With Code And Time
     Start Inverter
     Apply DC Voltage    1100    duration_ms=3
     Fault Log Should Contain    OV    3
+
+Over-Current Trips Within 5 ms
+    [Tags]    REQ-10
+    Start Inverter
+    Apply Phase Current    600    duration_ms=5
+    State Should Be    FAULT
+    Active Fault Should Be    OC

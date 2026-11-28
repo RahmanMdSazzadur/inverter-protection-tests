@@ -30,6 +30,8 @@ MUTANTS = [
     ("Faults not logged", "        self.fault_log.append(FaultRecord(code, self.time_ms))  # REQ-09", "        pass"),
     ("Start ignores temperature", "if self.temperature_c > START_MAX_C:", "if False:"),
     ("Start allowed during fault", "if self.state is not State.STANDBY:\n            return False", "if self.state is State.RUNNING:\n            return False"),
+    ("OC compare >= instead of >", "current_a > OC_LIMIT_A", "current_a >= OC_LIMIT_A"),
+    ("OC filter too short (1 ms): spikes trip", "OC_FILTER_MS = 2", "OC_FILTER_MS = 1"),
     ("UV active in standby too", "        if self.state is State.RUNNING:\n            self._uv_count", "        if True:\n            self._uv_count"),
 ]
 

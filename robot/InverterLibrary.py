@@ -31,6 +31,11 @@ class InverterLibrary:
             self.inv.step(float(volts), self._temp)
 
     @keyword
+    def apply_phase_current(self, amps, duration_ms=1):
+        for _ in range(int(duration_ms)):
+            self.inv.step(self.inv.dc_voltage, self._temp, float(amps))
+
+    @keyword
     def apply_temperature(self, celsius, duration_ms=1):
         self._temp = float(celsius)
         for _ in range(int(duration_ms)):
